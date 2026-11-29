@@ -28,7 +28,7 @@
 }
 .event-meta{
     display: flex;
-    felx-wrap:wrap;
+    flex-wrap:wrap;
     gap: 15px 30px;
     padding-bottom:25px;
     border-bottom:1px solid var(--border-color);
