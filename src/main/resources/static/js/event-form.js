@@ -1,9 +1,11 @@
 const createEventForm=document.getElementById("createEventForm");
 if(createEventForm){
-    createEventForm.addEventListener("submit",function (event){
+    createEventForm.addEventListener("submit", async function (event){
         event.preventDefault();
         const eventName=document.getElementById("eventName").value.trim();
         const eventDescription=document.getElementById("eventDescription").value.trim();
+        const eventCategory = document.getElementById("eventCategory").value;
+        const eventTime = document.getElementById("eventTime").value;
         const eventDate=document.getElementById("eventDate").value;
         const eventLocation=document.getElementById("eventLocation").value.trim();
         const participantLimit=Number(document.getElementById("participantLimit").value);
@@ -28,7 +30,35 @@ if(createEventForm){
                 alert("Katılımcı limiti en az 1 olmalıdır.");
             }
             else{
-                alert("Etkinlik bilgileri doğrulandı!");
+                const newEvent = {
+                    title: eventName,
+                    description: eventDescription,
+                    category: eventCategory,
+                    date: eventDate,
+                    time: eventTime,
+                    location: eventLocation,
+                    capacity: participantLimit
+                };
+
+                try {
+                    const response = await fetch("/api/events", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(newEvent)
+                    });
+
+                    if (response.ok) {
+                        alert("Etkinlik başarıyla oluşturuldu!");
+                        createEventForm.reset();
+                    } else {
+                        alert("Etkinlik oluşturulamadı. Hata kodu: " + response.status);
+                    }
+                } catch (error) {
+                    console.error("Etkinlik oluşturma hatası:", error);
+                    alert("Sunucuya bağlanılamadı!");
+                }
             }
 
         }
