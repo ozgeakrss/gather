@@ -18,11 +18,15 @@ public class EventController {
     public List<Event> getAllEvents(){
         return eventService.getAllEvents();
     }
-    @PutMapping
+    @GetMapping("/{id}")
+    public Event getEventById(@PathVariable Long id){
+        return eventService.getEventById(id);
+    }
+    @PutMapping("/{id}")
     public Event updateEvent(@PathVariable Long id, @RequestBody Event event){
         return eventService.updateEvent(id,event);
     }
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public void deleteEvent(@PathVariable Long id){
         eventService.deleteEvent(id);
     }

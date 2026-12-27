@@ -16,9 +16,12 @@ public class EventService {
     public List<Event> getAllEvents(){
         return eventRepository.findAll();
     }
-    public Event updateEvent(Long id, Event updatedEvent) {
-        Event existingEvent = eventRepository.findById(id)
+    public Event getEventById(Long id){
+        return eventRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Etkinlik bulunamadı!"));
+    }
+    public Event updateEvent(Long id, Event updatedEvent) {
+        Event existingEvent = getEventById(id);
 
         existingEvent.setTitle(updatedEvent.getTitle());
         existingEvent.setDescription(updatedEvent.getDescription());

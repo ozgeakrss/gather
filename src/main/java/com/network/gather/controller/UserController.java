@@ -1,16 +1,33 @@
 package com.network.gather.controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-import java.util.Map;
-import java.util.HashMap;
+import com.network.gather.entity.User;
+import com.network.gather.service.UserService;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
 @RestController
+@RequestMapping("/api/users")
 public class UserController {
-    @GetMapping("/api/users")
-    public Map<String,Object> getUsers(){
-        Map<String, Object> user=new HashMap<>();
-        user.put("id",1);
-        user.put("username","ozge");
-        user.put("email","ozge@example.com");
-        return user;
+    private final UserService userService;
+    public UserController(UserService userService){
+        this.userService=userService;
+    }
+    @PostMapping
+    public User createUser(@RequestBody User user){
+        return userService.createUser(user);
+    }
+    @GetMapping
+    public List<User> getAllUsers(){
+        return userService.getAllUsers();
+    }
+    @GetMapping("/{id}")
+    public User getUserById(@PathVariable Long id){
+        return userService.getUserById(id);
+    }
+    @PutMapping("/{id}")
+    public User updateUser(@PathVariable Long id, @RequestBody User user){
+        return userService.updateUser(id,user);
+    }
+    @DeleteMapping("/{id}")
+    public void deleteUser(@PathVariable Long id){
+        userService.deleteUser(id);
     }
 }
