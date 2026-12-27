@@ -2,12 +2,11 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Profilim| Gather</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcılar | Gather</title>
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/create-event.css">
     <link rel="stylesheet" href="css/profile.css">
-    <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
     <header class="header">
@@ -16,80 +15,71 @@
             <ul class="nav-links">
                 <li><a href="home.html">Ana Sayfa</a></li>
                 <li><a href="create-event.html">Etkinlik Oluştur</a></li>
-                <li><a href="joined-events.html">Katıldıklarım</a></li>
-                <li><a href="profile.html">Profilim</a></li>
+                <li><a href="profile.html">Kullanıcılar</a></li>
             </ul>
             <div class="auth-buttons">
-                <a href="index.html" class="login-btn">Giriş Yap</a>
-                <a href="index.html" class="register-btn">Kayıt Ol</a>
+                <a href="index.html" class="login-btn">Misafir Modu</a>
             </div>
         </nav>
     </header>
-
-        <main>
-            <section class="profile-section">
-                <div class="profile-info">
-                    <div class="profile-avatar">
-                        <svg viewbox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
-                        </svg>
-                    </div>
-                    <div class="profile-details">
-                    <h1 id="profile-name">Ad Soyad</h1>
-                    <p id="profile-email">E-posta adresi</p>
-                    <button type="button" id="edit-profile-btn">
-                        Profili Düzenle
-                    </button>
-                    </div>
-                </div>
+    <main>
+        <div class="page-heading">
+            <h1>Kullanıcı Yönetimi</h1>
+            <a href="profile.html" class="primary-btn" id="new-user-link">Yeni Kullanıcı</a>
+        </div>
+        <p class="guest-note">Bu ekran kullanıcı kayıtlarını yönetir. Kullanıcı kaydı oluşturmak veya görüntülemek oturum açmaz.</p>
+        <div class="users-layout">
+            <section class="profile-section" aria-labelledby="users-title">
+                <h2 id="users-title">Kullanıcılar</h2>
+                <p class="status-message" id="users-message" role="status" aria-live="polite">Kullanıcılar yükleniyor...</p>
+                <button type="button" class="secondary-btn" id="retry-users-btn" hidden>Tekrar Dene</button>
+                <div class="user-list" id="user-list"></div>
             </section>
-            <section class="profile-events-section">
-                <div class="profile-tabs">
-                    <button type="button" class="profile-tab active" data-tab="created">
-                        Oluşturduğum Etkinlikler
-                    </button>
-                    <button type="button" class="profile-tab" data-tab="joined">
-                        Katıldığım Etkinlikler
-                    </button>
-                </div>
-                <div class="profile-events" id="created-events">
-                    <div class="events-container">
-                        <article class="event-card">
-                            <div class="event-image">
-                                <img
-                                        class="event-card-image"
-                                        src="images/buluşma.png"
-                                        alt="Etkinlik görseli"
-                                >
-                            </div>
-
-                            <div class="event-info">
-                                <span class="event-category">Kategori</span>
-                                <h3 class="event-title">Örnek Etkinlik</h3>
-
-                                <p class="event-short-description">
-                                    Etkinlik açıklaması burda gösterilecek.
-                                </p>
-
-                                <div class="event-details">
-                                    <span class="event-location">Konum</span>
-                                    <span class="event-date">Tarih</span>
-                                </div>
-
-                                <a href="event-detail.html" class="event-btn">
-                                    Etkinlik Detayları
-                                </a>
-                            </div>
-                        </article>
+            <section class="profile-section" aria-label="Kullanıcı bilgileri">
+                <div id="user-detail" hidden>
+                    <h2 id="profile-name"></h2>
+                    <dl class="user-details">
+                        <div><dt>Kullanıcı No</dt><dd id="profile-id"></dd></div>
+                        <div><dt>Kullanıcı Adı</dt><dd id="profile-username"></dd></div>
+                        <div><dt>E-posta</dt><dd id="profile-email"></dd></div>
+                    </dl>
+                    <div class="form-actions">
+                        <button type="button" class="secondary-btn" id="edit-profile-btn">Kullanıcıyı Düzenle</button>
+                        <button type="button" class="danger-btn" id="delete-user-btn">Kullanıcıyı Sil</button>
                     </div>
                 </div>
-                <div class="profile-events" id="joined-events">
-                    <div class="events-container">
-                        Kullanıcının katıldığı etkinlikler burada gösterilecek.
+                <p class="status-message" id="user-form-message" role="status" aria-live="polite"></p>
+                <form id="user-form">
+                    <h2 id="user-form-title">Yeni Kullanıcı Oluştur</h2>
+                    <div class="form-group">
+                        <label for="user-name">Ad Soyad</label>
+                        <input type="text" id="user-name" name="name" maxlength="255" autocomplete="name" required>
                     </div>
-                </div>
+                    <div class="form-group">
+                        <label for="user-username">Kullanıcı Adı</label>
+                        <input type="text" id="user-username" name="username" maxlength="255" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-email">E-posta</label>
+                        <input type="email" id="user-email" name="email" maxlength="255" autocomplete="email" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn" id="save-user-btn">Kullanıcı Oluştur</button>
+                        <a href="home.html" class="secondary-btn" id="cancel-user-link">Vazgeç</a>
+                    </div>
+                </form>
             </section>
-        </main>
+        </div>
+        <template id="user-card-template">
+            <article class="user-card">
+                <h3 class="user-name"></h3>
+                <p class="user-username"></p>
+                <p class="user-email"></p>
+                <a class="user-link secondary-btn">Görüntüle</a>
+            </article>
+        </template>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
 </body>
 </html>

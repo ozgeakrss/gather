@@ -16,20 +16,20 @@
     <ul class="nav-links">
       <li><a href="home.html">Ana Sayfa</a></li>
       <li><a href="create-event.html">Etkinlik Oluştur</a></li>
-      <li><a href="joined-events.html">Katıldığım Etkinlikler</a></li>
-      <li><a href="profile.html">Profilim</a></li>
+      <li><a href="profile.html">Kullanıcılar</a></li>
     </ul>
     <div class="auth-buttons">
-      <a href="index.html?mode=login" class="login-btn">Giriş Yap</a>
-      <a href="index.html?mode=register" class="register-btn">Kayıt Ol</a>
+        <a href="index.html" class="login-btn">Misafir Modu</a>
     </div>
   </nav>
 </header>
 <main>
   <section class="create-event-section">
 
-    <h1>Yeni Etkinlik Oluştur</h1>
-    <p>Yeni bir etkinlik oluştur ve insanları bir araya getir.</p>
+    <h1 id="event-form-title">Yeni Etkinlik Oluştur</h1>
+    <p id="event-form-description">Yeni bir etkinlik oluştur ve insanları bir araya getir.</p>
+    <p class="guest-note">Etkinlikler misafir modunda ortak olarak yönetilir.</p>
+    <p class="status-message" id="event-form-message" role="status" aria-live="polite"></p>
 
     <form id="createEventForm">
 
@@ -39,6 +39,8 @@
                 type="text"
                 id="eventName"
                 name="eventName"
+                minlength="3"
+                maxlength="255"
                 placeholder="Etkinliğin adını girin"
                 required
         >
@@ -49,6 +51,8 @@
         <textarea
                 id="eventDescription"
                 name="eventDescription"
+                minlength="10"
+                maxlength="255"
                 placeholder="Etkinliğinizi açıklayın"
                 rows="5"
                 required
@@ -93,6 +97,7 @@
                 type="text"
                 id="eventLocation"
                 name="eventLocation"
+                maxlength="255"
                 placeholder="Etkinliğin gerçekleşeceği yer"
                 required
         >
@@ -106,13 +111,18 @@
                 name="participantLimit"
                 placeholder="Maksimum katılımcı sayısı"
                 min="1"
+                max="2147483647"
+                step="1"
                 required
         >
       </div>
 
-      <button type="submit" id="createEventButton">
-        Etkinlik Oluştur
-      </button>
+      <div class="form-actions">
+        <button type="submit" id="createEventButton">
+          Etkinlik Oluştur
+        </button>
+        <a href="home.html" class="secondary-btn" id="cancel-event-link">Vazgeç</a>
+      </div>
 
     </form>
 
@@ -122,6 +132,7 @@
 <footer>
   <p>&copy; 2026 Gather. Tüm hakları saklıdır.</p>
 </footer>
+<script src="js/app.js"></script>
 <script src="js/event-form.js"></script>
 </body>
 </html>

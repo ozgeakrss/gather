@@ -73,6 +73,12 @@
 #createEventForm button:hover{
     background-color:var(--primary-hover);
 }
+#createEventForm .form-actions button{
+    flex:1;
+}
+#createEventForm .form-actions a{
+    min-height:53px;
+}
 @media(max-width:768px){
     .create-event-section{
         margin:25px 15px;

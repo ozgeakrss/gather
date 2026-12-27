@@ -18,13 +18,11 @@
         <ul class="nav-links">
             <li><a href="home.html">Ana Sayfa</a></li>
             <li><a href="create-event.html">Etkinlik Oluştur</a></li>
-            <li><a href="pages/joined-events.html">Katıldığım Etkinlikler</a></li>
-            <li><a href="profile.html">Profilim</a></li>
+            <li><a href="profile.html">Kullanıcılar</a></li>
         </ul>
 
         <div class="auth-buttons">
-            <a href="index.html?mode=login" class="login-btn">Giriş Yap</a>
-            <a href="index.html?mode=register" class="register-btn">Kayıt Ol</a>
+            <a href="index.html" class="login-btn">Misafir Modu</a>
         </div>
     </nav>
 </header>
@@ -45,6 +43,8 @@
             </a>
         </div>
     </section>
+
+    <p class="guest-note page-note">Misafir modundasın. Etkinlikleri görüntüleyebilir ve ortak kayıtları yönetebilirsin.</p>
 
     <section class="search-section">
         <h2>Etkinlik Keşfet</h2>
@@ -92,40 +92,31 @@
 
     <section class="events-section">
         <div class="section-heading">
-            <h2>Yaklaşan Etkinlikler</h2>
-            <a href="#">Tüm Etkinlikleri Gör</a>
+            <h2>Tüm Etkinlikler</h2>
+            <a href="#events-container">Tüm Etkinlikleri Gör</a>
         </div>
 
-        <div class="events-container" id="events-container">
-            <article class="event-card" data-category="social">
+        <p class="status-message" id="events-message" role="status" aria-live="polite">Etkinlikler yükleniyor...</p>
+        <button type="button" class="secondary-btn" id="retry-events-btn" hidden>Tekrar Dene</button>
+        <div class="events-container" id="events-container"></div>
+
+        <template id="event-card-template">
+            <article class="event-card">
                 <div class="event-image">
-                    <img
-                            class="event-card-image"
-                            src="images/buluşma.png"
-                            alt="Etkinlik görseli"
-                    >
+                    <img class="event-card-image" alt="Etkinlik görseli">
                 </div>
-
                 <div class="event-info">
-                    <span class="event-category">Kategori</span>
-                    <h3 class="event-title">Örnek Etkinlik</h3>
-
-                    <p class="event-short-description">
-                        Etkinlik açıklaması burda gösterilecek.
-                    </p>
-
+                    <span class="event-category"></span>
+                    <h3 class="event-title"></h3>
+                    <p class="event-short-description"></p>
                     <div class="event-details">
-                        <span class="event-location">Konum</span>
-                        <span class="event-date">Tarih</span>
+                        <span class="event-location"></span>
+                        <span class="event-date"></span>
                     </div>
-
-                    <a href="event-detail.html" class="event-btn">
-                        Etkinlik Detayları
-                    </a>
+                    <a class="event-btn">Etkinlik Detayları</a>
                 </div>
             </article>
-
-        </div>
+        </template>
     </section>
 
 </main>
@@ -144,6 +135,7 @@
         </p>
     </div>
 </footer>
+<script src="js/app.js"></script>
 <script src="js/home.js"></script>
 </body>
 </html>

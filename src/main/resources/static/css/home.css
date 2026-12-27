@@ -183,12 +183,20 @@
     font-size: 18px;
     margin-bottom: 10px;
     color: #252942;
+    overflow-wrap:anywhere;
 }
 
 .event-info p {
     font-size: 14px;
     color: #73788a;
     margin-bottom: 18px;
+    overflow-wrap:anywhere;
+}
+.event-short-description{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:3;
+    overflow:hidden;
 }
 
 .event-details {
@@ -198,6 +206,7 @@
     margin-bottom: 20px;
     color: #666b7c;
     font-size: 12px;
+    overflow-wrap:anywhere;
 }
 
 .event-btn {
