@@ -144,11 +144,6 @@ a:focus-visible,button:focus-visible{
     color:var(--text-color);
     font-size:14px;
 }
-.page-note{
-    width:84%;
-    max-width:1200px;
-    margin:25px auto;
-}
 .status-message{
     margin:16px 0;
     color:var(--secondary-text);

@@ -31,12 +31,13 @@
 }
 .welcome-actions{
     display:flex;
-    flex-direction:column;
-    gap:12px;
+    margin-top:16px;
 }
-.auth-box .guest-note h2{
-    font-size:18px;
-    margin-bottom:10px;
+.welcome-actions a{
+    width:100%;
+}
+.auth-box > .status-message{
+    margin:0 0 18px;
 }
 
 .auth-tabs {
@@ -64,11 +65,6 @@
     color: var(--primary-color);
     font-weight: bold;
     box-shadow: 0 2px 8px rgba(55, 40, 90, 0.08);
-}
-
-.auth-box form h2 {
-    font-size: 21px;
-    margin-bottom: 24px;
 }
 
 .auth-box form label {
@@ -117,10 +113,6 @@
     background-color: var(--primary-hover);
 }
 
-[hidden] {
-    display: none !important;
-}
-
 @media (max-width: 480px) {
     .auth-container {
         padding: 16px;
@@ -134,7 +126,4 @@
         font-size: 28px;
     }
 
-    .auth-box form h2 {
-        font-size: 19px;
-    }
 }

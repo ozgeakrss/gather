@@ -2,50 +2,75 @@ const loginTab=document.getElementById("login-tab");
 const registerTab=document.getElementById("register-tab");
 const loginForm=document.getElementById("login-form");
 const registerForm=document.getElementById("register-form");
+const authMessage=document.getElementById("auth-message");
+const createEventAfterLogin=new URLSearchParams(window.location.search).get("continue")==="create-event";
+const afterLogin=createEventAfterLogin ? "create-event.html" : "home.html";
 
-loginTab.addEventListener("click",function (){
-    loginForm.hidden=false;
-    registerForm.hidden=true;
-    loginTab.classList.add("active");
-    registerTab.classList.remove("active");
-});
+function selectAuthForm(registering){
+    loginForm.hidden=registering;
+    registerForm.hidden=!registering;
+    loginTab.classList.toggle("active",!registering);
+    registerTab.classList.toggle("active",registering);
+    loginTab.setAttribute("aria-pressed",String(!registering));
+    registerTab.setAttribute("aria-pressed",String(registering));
+    showMessage(authMessage,"");
+}
 
-registerTab.addEventListener("click",function (){
-    loginForm.hidden=true;
-    registerForm.hidden=false;
-    registerTab.classList.add("active");
-    loginTab.classList.remove("active");
-});
+loginTab.addEventListener("click",()=>selectAuthForm(false));
+registerTab.addEventListener("click",()=>selectAuthForm(true));
+
+if(createEventAfterLogin){
+    showMessage(authMessage,"Etkinlik oluşturmak için giriş yap.");
+}
+
+async function submitAuthForm(form,url,options,onSuccess){
+    const submitButton=form.querySelector("button[type=submit]");
+    submitButton.disabled=true;
+    loginTab.disabled=true;
+    registerTab.disabled=true;
+    showMessage(authMessage,"");
+    try{
+        await apiRequest(url,{method:"POST",...options});
+        onSuccess();
+    }
+    catch(error){
+        const message=error.status===401 ? "E-posta veya şifre hatalı." : error.message;
+        showMessage(authMessage,message,true);
+    }
+    finally{
+        submitButton.disabled=false;
+        loginTab.disabled=false;
+        registerTab.disabled=false;
+    }
+}
 
 registerForm.addEventListener("submit",function (event){
     event.preventDefault();
-    const name=document.getElementById("register-name").value.trim();
-    const username=document.getElementById("register-username").value.trim();
-    const email=document.getElementById("register-email").value.trim();
-    const password=document.getElementById("register-password").value;
-    const passwordRepeat=document.getElementById("register-password-repeat").value;
-
-    if(name===""||username===""||email===""||password.trim()===""||passwordRepeat.trim()===""){
-        alert("Lütfen tüm alanları doldurun.");
+    const {passwordRepeat,...registration}=Object.fromEntries(new FormData(registerForm));
+    if(registration.password!==passwordRepeat){
+        showMessage(authMessage,"Girdiğin şifreler eşleşmiyor.",true);
+        return;
     }
-    else if(password!==passwordRepeat){
-        alert("Girdiğiniz şifreler eşleşmiyor.");
-    }
-    else{
-        alert("Kayıt formu doğrulandı!");
-    }
+    submitAuthForm(registerForm,"/api/auth/register",{
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(registration)
+    },function (){
+        registerForm.reset();
+        selectAuthForm(false);
+        document.getElementById("login-email").value=registration.email.trim();
+        document.getElementById("login-password").focus();
+        showMessage(authMessage,"Hesabın oluşturuldu. Şimdi giriş yapabilirsin.");
+    });
 });
 
-loginForm.addEventListener("submit",function (event) {
+loginForm.addEventListener("submit",function (event){
     event.preventDefault();
-
-    const email=document.getElementById("login-email").value.trim();
-    const password=document.getElementById("login-password").value;
-
-    if(password.trim()===""||email===""){
-        alert("Lütfen e-posta ve şifre alanlarını doldurun.");
-    }
-    else{
-        alert("Giriş formu doğrulandı!");
-    }
+    const credentials=new URLSearchParams(new FormData(loginForm));
+    submitAuthForm(loginForm,"/api/auth/login",{body:credentials},function (){
+        window.location.replace(afterLogin);
+    });
 });
+
+apiRequest("/api/users/me").then(function (){
+    window.location.replace(afterLogin);
+},function (){});

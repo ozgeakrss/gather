@@ -7,9 +7,20 @@ const categoryNames={
 };
 
 async function apiRequest(url, options={}){
+    const method=(options.method||"GET").toUpperCase();
+    if(!["GET","HEAD","OPTIONS"].includes(method)){
+        const csrf=await apiRequest("/api/auth/csrf");
+        const headers=new Headers(options.headers);
+        headers.set(csrf.headerName,csrf.token);
+        options={...options,headers};
+    }
     const response=await fetch(url,options);
     if(!response.ok){
-        throw new Error("Hata kodu: "+response.status);
+        const contentType=response.headers.get("content-type")||"";
+        const problem=contentType.includes("json") ? await response.json() : null;
+        const error=new Error(problem?.detail||"Hata kodu: "+response.status);
+        error.status=response.status;
+        throw error;
     }
     const body=await response.text();
     return body ? JSON.parse(body) : null;
@@ -56,4 +67,50 @@ function normalizeEventTime(value){
 
 function isValidId(value){
     return /^[1-9]\d*$/.test(value||"");
+}
+
+const authNavigation=document.querySelector(".auth-buttons");
+const sessionUserRequest=authNavigation ? apiRequest("/api/users/me") : null;
+
+async function updateAuthNavigation(){
+    try{
+        await sessionUserRequest;
+    }
+    catch{
+        return;
+    }
+
+    authNavigation.querySelector("[data-login]").hidden=true;
+    authNavigation.querySelector("[data-profile]").hidden=false;
+    document.querySelectorAll("[data-create-event]").forEach(function (element){
+        element.hidden=false;
+    });
+    const logoutButton=authNavigation.querySelector("[data-logout]");
+    logoutButton.hidden=false;
+    const message=document.createElement("p");
+    message.className="status-message";
+    message.setAttribute("role","alert");
+    authNavigation.closest("nav").after(message);
+
+    logoutButton.addEventListener("click",async function (){
+        logoutButton.disabled=true;
+        showMessage(message,"");
+        try{
+            await apiRequest("/api/auth/logout",{method:"POST"});
+            window.location.replace("index.html");
+        }
+        catch(error){
+            showMessage(message,"Çıkış yapılamadı. "+error.message,true);
+            logoutButton.disabled=false;
+        }
+    });
+}
+
+if(sessionUserRequest){
+    updateAuthNavigation();
+    window.addEventListener("pageshow",function (event){
+        if(event.persisted){
+            window.location.reload();
+        }
+    });
 }

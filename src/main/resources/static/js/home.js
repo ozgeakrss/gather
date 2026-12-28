@@ -34,7 +34,7 @@ function applyFilters(){
     });
 
     if(events.length===0){
-        showMessage(eventsMessage,"Henüz etkinlik yok. İlk etkinliği sen oluşturabilirsin.");
+        showMessage(eventsMessage,"Henüz etkinlik yok.");
     }
     else if(filteredEvents.length===0){
         showMessage(eventsMessage,"Aramana uygun etkinlik bulunamadı.");

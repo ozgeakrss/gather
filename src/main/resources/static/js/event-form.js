@@ -3,6 +3,22 @@ const eventId=new URLSearchParams(window.location.search).get("id");
 const eventFormMessage=document.getElementById("event-form-message");
 const createEventButton=document.getElementById("createEventButton");
 const cancelEventLink=document.getElementById("cancel-event-link");
+const createEventLogin="index.html?continue=create-event";
+
+async function openCreateForm(){
+    try{
+        await sessionUserRequest;
+        createEventForm.hidden=false;
+        showMessage(eventFormMessage,"");
+    }
+    catch(error){
+        if(error.status===401){
+            window.location.replace(createEventLogin);
+            return;
+        }
+        showMessage(eventFormMessage,"Etkinlik formu açılamadı. "+error.message,true);
+    }
+}
 
 async function loadEventForm(){
     if(!isValidId(eventId)){
@@ -94,10 +110,19 @@ createEventForm.addEventListener("submit",async function (event){
         window.location.href="event-detail.html?id="+savedEvent.id;
     }
     catch(error){
+        if(eventId===null&&error.status===401){
+            window.location.replace(createEventLogin);
+            return;
+        }
         showMessage(eventFormMessage,"Etkinlik kaydedilemedi. "+error.message,true);
     }
     finally{
         createEventButton.disabled=false;
     }
 });
-if(eventId!==null){loadEventForm();}
+if(eventId===null){
+    openCreateForm();
+}
+else{
+    loadEventForm();
+}

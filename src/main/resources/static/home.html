@@ -17,12 +17,13 @@
 
         <ul class="nav-links">
             <li><a href="home.html">Ana Sayfa</a></li>
-            <li><a href="create-event.html">Etkinlik Oluştur</a></li>
-            <li><a href="profile.html">Kullanıcılar</a></li>
+            <li data-create-event hidden><a href="create-event.html">Etkinlik Oluştur</a></li>
         </ul>
 
         <div class="auth-buttons">
-            <a href="index.html" class="login-btn">Misafir Modu</a>
+            <a href="index.html" class="login-btn" data-login>Giriş Yap</a>
+            <a href="profile.html" class="login-btn" data-profile hidden>Profilim</a>
+            <button type="button" class="secondary-btn login-btn" data-logout hidden>Çıkış Yap</button>
         </div>
     </nav>
 </header>
@@ -38,13 +39,12 @@
                 yeni insanlarla tanış ve güzel anılar biriktir.
             </p>
 
-            <a href="create-event.html" class="hero-btn">
+            <a href="create-event.html" class="hero-btn" data-create-event hidden>
                 Hemen Etkinlik Oluştur
             </a>
         </div>
     </section>
 
-    <p class="guest-note page-note">Misafir modundasın. Etkinlikleri görüntüleyebilir ve ortak kayıtları yönetebilirsin.</p>
 
     <section class="search-section">
         <h2>Etkinlik Keşfet</h2>

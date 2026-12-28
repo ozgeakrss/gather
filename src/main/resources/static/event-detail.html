@@ -15,11 +15,12 @@
 
             <ul class="nav-links">
                 <li><a href="home.html">Ana Sayfa</a></li>
-                <li><a href="create-event.html">Etkinlik Oluştur</a></li>
-                <li><a href="profile.html">Kullanıcılar</a></li>
+                <li data-create-event hidden><a href="create-event.html">Etkinlik Oluştur</a></li>
             </ul>
             <div class="auth-buttons">
-                <a href="index.html" class="login-btn">Misafir Modu</a>
+                <a href="index.html" class="login-btn" data-login>Giriş Yap</a>
+                <a href="profile.html" class="login-btn" data-profile hidden>Profilim</a>
+                <button type="button" class="secondary-btn login-btn" data-logout hidden>Çıkış Yap</button>
             </div>
         </nav>
     </header>
@@ -49,7 +50,7 @@
                     <h2>Katılımcı Limiti</h2>
                     <p><span id="event-capacity"></span> kişi</p>
                 </div>
-                <p class="guest-note">Misafir modunda bu etkinliği düzenleyebilir veya silebilirsin.</p>
+                <p class="guest-note">Etkinlik kayıtları ortak olarak yönetilir.</p>
                 <div class="event-action form-actions">
                     <a class="primary-btn" id="edit-event-link">Etkinliği Düzenle</a>
                     <button type="button" class="danger-btn" id="delete-event-btn">Etkinliği Sil</button>

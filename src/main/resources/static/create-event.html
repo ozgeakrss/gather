@@ -15,11 +15,12 @@
     <a href="home.html" class="logo">Gather</a>
     <ul class="nav-links">
       <li><a href="home.html">Ana Sayfa</a></li>
-      <li><a href="create-event.html">Etkinlik Oluştur</a></li>
-      <li><a href="profile.html">Kullanıcılar</a></li>
+      <li data-create-event hidden><a href="create-event.html">Etkinlik Oluştur</a></li>
     </ul>
     <div class="auth-buttons">
-        <a href="index.html" class="login-btn">Misafir Modu</a>
+      <a href="index.html" class="login-btn" data-login>Giriş Yap</a>
+      <a href="profile.html" class="login-btn" data-profile hidden>Profilim</a>
+      <button type="button" class="secondary-btn login-btn" data-logout hidden>Çıkış Yap</button>
     </div>
   </nav>
 </header>
@@ -28,10 +29,9 @@
 
     <h1 id="event-form-title">Yeni Etkinlik Oluştur</h1>
     <p id="event-form-description">Yeni bir etkinlik oluştur ve insanları bir araya getir.</p>
-    <p class="guest-note">Etkinlikler misafir modunda ortak olarak yönetilir.</p>
-    <p class="status-message" id="event-form-message" role="status" aria-live="polite"></p>
+    <p class="status-message" id="event-form-message" role="status" aria-live="polite">Etkinlik formu yükleniyor...</p>
 
-    <form id="createEventForm">
+    <form id="createEventForm" hidden>
 
       <div class="form-group">
         <label for="eventName">Etkinlik Adı</label>

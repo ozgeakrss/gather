@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kullanıcılar | Gather</title>
+    <title>Profilim | Gather</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/create-event.css">
     <link rel="stylesheet" href="css/profile.css">
@@ -14,70 +14,46 @@
             <a href="home.html" class="logo">Gather</a>
             <ul class="nav-links">
                 <li><a href="home.html">Ana Sayfa</a></li>
-                <li><a href="create-event.html">Etkinlik Oluştur</a></li>
-                <li><a href="profile.html">Kullanıcılar</a></li>
+                <li data-create-event hidden><a href="create-event.html">Etkinlik Oluştur</a></li>
             </ul>
             <div class="auth-buttons">
-                <a href="index.html" class="login-btn">Misafir Modu</a>
+                <a href="index.html" class="login-btn" data-login>Giriş Yap</a>
+                <a href="profile.html" class="login-btn" data-profile aria-current="page" hidden>Profilim</a>
+                <button type="button" class="secondary-btn login-btn" data-logout hidden>Çıkış Yap</button>
             </div>
         </nav>
     </header>
+
     <main>
-        <div class="page-heading">
-            <h1>Kullanıcı Yönetimi</h1>
-            <a href="profile.html" class="primary-btn" id="new-user-link">Yeni Kullanıcı</a>
-        </div>
-        <p class="guest-note">Bu ekran kullanıcı kayıtlarını yönetir. Kullanıcı kaydı oluşturmak veya görüntülemek oturum açmaz.</p>
-        <div class="users-layout">
-            <section class="profile-section" aria-labelledby="users-title">
-                <h2 id="users-title">Kullanıcılar</h2>
-                <p class="status-message" id="users-message" role="status" aria-live="polite">Kullanıcılar yükleniyor...</p>
-                <button type="button" class="secondary-btn" id="retry-users-btn" hidden>Tekrar Dene</button>
-                <div class="user-list" id="user-list"></div>
-            </section>
-            <section class="profile-section" aria-label="Kullanıcı bilgileri">
-                <div id="user-detail" hidden>
-                    <h2 id="profile-name"></h2>
-                    <dl class="user-details">
-                        <div><dt>Kullanıcı No</dt><dd id="profile-id"></dd></div>
-                        <div><dt>Kullanıcı Adı</dt><dd id="profile-username"></dd></div>
-                        <div><dt>E-posta</dt><dd id="profile-email"></dd></div>
-                    </dl>
-                    <div class="form-actions">
-                        <button type="button" class="secondary-btn" id="edit-profile-btn">Kullanıcıyı Düzenle</button>
-                        <button type="button" class="danger-btn" id="delete-user-btn">Kullanıcıyı Sil</button>
-                    </div>
+        <h1>Profilim</h1>
+        <p class="status-message" id="profile-message" role="status" aria-live="polite">Profil yükleniyor...</p>
+        <section class="profile-section" id="user-detail" aria-label="Hesap bilgileri" hidden>
+            <h2 id="profile-name"></h2>
+            <dl class="user-details">
+                <div><dt>Kullanıcı Adı</dt><dd id="profile-username"></dd></div>
+                <div><dt>E-posta</dt><dd id="profile-email"></dd></div>
+            </dl>
+            <button type="button" class="secondary-btn" id="edit-profile-btn">Profili Düzenle</button>
+
+            <form id="user-form" hidden>
+                <div class="form-group">
+                    <label for="user-name">Ad Soyad</label>
+                    <input type="text" id="user-name" name="name" autocomplete="name" maxlength="100" required>
                 </div>
-                <p class="status-message" id="user-form-message" role="status" aria-live="polite"></p>
-                <form id="user-form">
-                    <h2 id="user-form-title">Yeni Kullanıcı Oluştur</h2>
-                    <div class="form-group">
-                        <label for="user-name">Ad Soyad</label>
-                        <input type="text" id="user-name" name="name" maxlength="255" autocomplete="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="user-username">Kullanıcı Adı</label>
-                        <input type="text" id="user-username" name="username" maxlength="255" autocomplete="username" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="user-email">E-posta</label>
-                        <input type="email" id="user-email" name="email" maxlength="255" autocomplete="email" required>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" class="primary-btn" id="save-user-btn">Kullanıcı Oluştur</button>
-                        <a href="home.html" class="secondary-btn" id="cancel-user-link">Vazgeç</a>
-                    </div>
-                </form>
-            </section>
-        </div>
-        <template id="user-card-template">
-            <article class="user-card">
-                <h3 class="user-name"></h3>
-                <p class="user-username"></p>
-                <p class="user-email"></p>
-                <a class="user-link secondary-btn">Görüntüle</a>
-            </article>
-        </template>
+                <div class="form-group">
+                    <label for="user-username">Kullanıcı Adı</label>
+                    <input type="text" id="user-username" name="username" autocomplete="nickname" maxlength="50" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-email">E-posta</label>
+                    <input type="email" id="user-email" name="email" autocomplete="email" maxlength="254" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="save-user-btn">Değişiklikleri Kaydet</button>
+                    <button type="button" class="secondary-btn" id="cancel-profile-btn">Vazgeç</button>
+                </div>
+            </form>
+        </section>
     </main>
     <script src="js/app.js"></script>
     <script src="js/profile.js"></script>
